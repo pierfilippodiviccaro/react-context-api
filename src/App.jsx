@@ -7,11 +7,13 @@ import Products from './pages/Products';
 import About from './pages/chiSiamo'
 import SingleProduct from './pages/SingleProduct';
 import NotFound from './pages/NotFound';
+import { BudgetProvider } from './context/BudgetContext';
 
 // http://localhost:5173/pippo => /products/pippo
 
 function App() {
   return (
+    <BudgetProvider>
     <BrowserRouter>
       <Routes>
         <Route element={<DefaultLayout />}>
@@ -23,6 +25,7 @@ function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+    </BudgetProvider>
   );
 }
 

@@ -20,16 +20,17 @@ function fetchProdotti(){
 return(
     <div className="container py-5 ">
     <h1 className="text-danger">tutti i nostri prodotti</h1>
-   <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3 d-flex flex-column">
-    {prodotti.map((prodotto)=>(
-        <div className="col" key={prodotto.id} >
-            
-            <h3>{prodotto.title}</h3>
-            <Link to={`/products/${prodotto.id}`}>vedi di più</Link>
-        </div>
-    ))}
-    
-   </div>
+   <div className="row row-cols-1 row-cols-md-2  g-3 text-center">
+  {prodotti.map((prodotto) => (
+    <div className="col" key={prodotto.id}>
+      <img src={prodotto.image} alt="" />
+      <h3>{prodotto.title}</h3>
+      <p>prezzo: {prodotto.price}€</p>
+      <Link to={`/products/${prodotto.id}`}>vedi di più</Link>
+    </div>
+  ))}
+</div>
+
 </div>
 )
 }
