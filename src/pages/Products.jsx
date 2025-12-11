@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
 import { Link } from "react-router-dom";
+import {useBudget} from "../context/BudgetContext";
 export default function Products(){
 const [prodotti,setProdotti]= useState([]);
 const [caricamento, setCaricamento]= useState(false);
-
+const {budgetMode}= useBudget()
 useEffect(()=>{
     fetchProdotti()
 },[])
@@ -17,11 +18,14 @@ function fetchProdotti(){
         setCaricamento(false)
     })
 }
+const prodottiFiltrati = budgetMode
+? prodotti.filter((prodotto) => prodotto.price <= 30)
+: prodotti;
 return(
     <div className="container py-5 ">
     <h1 className="text-danger">tutti i nostri prodotti</h1>
    <div className="row row-cols-1 row-cols-md-2  g-3 text-center">
-  {prodotti.map((prodotto) => (
+  {prodottiFiltrati.map((prodotto) => (
     <div className="col" key={prodotto.id}>
       <img src={prodotto.image} alt="" />
       <h3>{prodotto.title}</h3>
